@@ -17,9 +17,7 @@ const Libros = () => {
     "Accept": "application/json",
     "Authorization": `Bearer ${usuario?.token}`
   };
-
-  // 1. Obtener lista de libros (GET)
-  const obtenerLibros = async () => {
+ const obtenerLibros = async () => {
     setCargando(true);
     try {
       const res = await fetch(`${API}/libros`, { headers });
@@ -41,7 +39,6 @@ const Libros = () => {
     obtenerLibros();
   }, []);
 
-  // 2. Crear o Actualizar libro (POST / PUT)
   const onSubmit = async (data) => {
     const payload = {
       titulo: data.titulo,
@@ -86,7 +83,6 @@ const Libros = () => {
     }
   };
 
-  // Cargar datos en el formulario para editar
   const prepararEdicion = (libro) => {
     const id = libro.id || libro._id;
     setEditandoId(id);
@@ -106,7 +102,6 @@ const Libros = () => {
     });
   };
 
-  // 3. Eliminar libro (DELETE)
   const eliminarLibro = async (libro) => {
     const id = libro.id || libro._id;
     const confirmacion = await Swal.fire({
@@ -163,7 +158,6 @@ const Libros = () => {
       </div>
 
       <div className="row g-4">
-        {/* Formulario */}
         <div className="col-lg-4">
           <div className="card shadow-sm border-0 rounded-4 p-4">
             <h5 className="fw-bold mb-3">
